@@ -2,7 +2,7 @@
 
 if [ -z "$(pidof wlogout)" ]
 then
-    $(wlogout)
+    $(wlogout -b 6)
 else
     $(killall wlogout)
 fi
