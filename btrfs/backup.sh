@@ -2,7 +2,7 @@
 
 # 创建快照
 create_snapshot(){
-    snapshots_dir="/.snapshots/$1"
+    snapshots_dir="/snapshots/$1"
     snapshots_name=$(date "+%Y-%m-%d")
     if ! test -d ${snapshots_dir}
     then
@@ -27,7 +27,7 @@ clean_snapshot(){
     i=0
     # keep num
     keepNum=5
-    snapshots_dir="/.snapshots/$1"
+    snapshots_dir="/snapshots/$1"
     snapshots_list=$(ls -r ${snapshots_dir})
     for file in ${snapshots_list}
     do
