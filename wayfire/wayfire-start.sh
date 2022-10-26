@@ -1,4 +1,5 @@
 #!/bin/bash
 if [ -z $DISPLAY ] && [ "$(tty)" = "/dev/tty1" ]; then
-        $(systemd-run --user --slice=session --wait --unit=wayfire wayfire)
+        export $(systemctl --user show-environment)
+        exec wayfire
 fi
