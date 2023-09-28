@@ -1,25 +1,4 @@
 #!/bin/bash
-
-# 鉴权
-if [ $(id -u) -ne 0 ]
-then
-	echo "Must be run as root"
-	exit -1
-fi
-
-# 验证参数
-if (( $# < 1 ))
-then
-	echo "Missing parameter!"
-	exit -2;
-fi
-
-basePath="/mnt/system"
-if [[ "$2" != '' ]]
-then
-    basePath="/mnt/$2"
-fi
-
 # 创建快照
 create_snapshot(){
 	snapshots_dir="$basePath/snapshots/$1"
@@ -55,12 +34,28 @@ clean_snapshot(){
 	done
 }
 
+# 鉴权
+if [ $(id -u) -ne 0 ]
+then
+	echo "Must be run as root"
+	exit -1
+fi
+
+# 验证参数
+if (( $# < 2 ))
+then
+	echo "Missing parameter!"
+	exit -2;
+fi
+
+basePath="$1"
 # 创建快照
 for dir in $*
 do
-	if [[ -d $basePath/$dir ]]
+	if [[ $dir != "$1" && -d $basePath/$dir ]]
 	then
 		create_snapshot $dir
 		clean_snapshot $dir
 	fi
 done
+
