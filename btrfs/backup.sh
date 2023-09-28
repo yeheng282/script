@@ -14,11 +14,15 @@ then
 	exit -2;
 fi
 
-rootfs=/mnt/rootfs
+basePath="/mnt/system"
+if [[ "$2" != '' ]]
+then
+    basePath="/mnt/$2"
+fi
 
 # 创建快照
 create_snapshot(){
-	snapshots_dir="$rootfs/snapshots/$1"
+	snapshots_dir="$basePath/snapshots/$1"
 	if ! test -d ${snapshots_dir}
 	then
 		$(mkdir -p ${snapshots_dir})
@@ -30,7 +34,7 @@ create_snapshot(){
 		echo $(btrfs subvolume delete ${snapshots_dir}/${snapshots_name})
 	fi
 
-	source="$rootfs/$1"
+	source="$basePath/$1"
 	echo $(btrfs subvolume snapshot -r ${source} ${snapshots_dir}/${snapshots_name})
 }
 
@@ -39,7 +43,7 @@ clean_snapshot(){
 	i=0
 	# keep num
 	keepNum=5
-	snapshots_dir="$rootfs/snapshots/$1"
+	snapshots_dir="$basePath/snapshots/$1"
 	snapshots_list=$(ls -r ${snapshots_dir})
 	for file in ${snapshots_list}
 	do
@@ -54,7 +58,7 @@ clean_snapshot(){
 # 创建快照
 for dir in $*
 do
-	if [[ -d $rootfs/$dir ]]
+	if [[ -d $basePath/$dir ]]
 	then
 		create_snapshot $dir
 		clean_snapshot $dir
