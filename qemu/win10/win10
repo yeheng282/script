@@ -1,9 +1,0 @@
-#!/bin/bash
-
-if [[ -z $(pidof qemu-system-x86_64) ]]; then
-    echo 'start win10...'
-    /data/qemu/win10/start-win10.sh &
-fi
-
-echo 'remote to win10...'
-spicy --uri=spice+unix:///tmp/win_spice.socket 

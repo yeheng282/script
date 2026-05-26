@@ -1,11 +1,13 @@
 #!/bin/bash
-exec qemu-system-x86_64 -name "Windows10" \
+# remote to windows: spicy --uri=spice+unix:///tmp/win_spice.socket
+exec qemu-system-x86_64 \
+    -name "Windows10" \
     -enable-kvm \
     -cpu host,hv_relaxed,hv_spinlocks=0x1fff,hv_vapic,hv_time \
     -smp 8 \
     -m 8G \
-    -drive file=/data/qemu/win10/win10.img,index=0,media=disk,if=virtio \
-    -drive file=/data/qemu/win10/virtio.iso,index=2,media=cdrom \
+    -drive file=/mnt/data/qemu/win10/win10-vm1.qcow2,index=0,media=disk,if=virtio \
+    -drive file=/mnt/data/qemu/win10/virtio.iso,index=2,media=cdrom \
     -nic user,model=virtio-net-pci \
     -usb -device usb-tablet \
     -vga qxl \
@@ -25,5 +27,3 @@ exec qemu-system-x86_64 -name "Windows10" \
     -chardev spicevmc,name=usbredir,id=usbredirchardev2 -device usb-redir,chardev=usbredirchardev2,id=usbredirdev2 \
     -chardev spicevmc,name=usbredir,id=usbredirchardev3 -device usb-redir,chardev=usbredirchardev3,id=usbredirdev3 \
     "$@"
-
-# spicy --uri=spice+unix:///tmp/win_spice.socket 
