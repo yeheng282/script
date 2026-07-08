@@ -1,6 +1,0 @@
-[Unit]
-Desktop=windows 10
-
-[Service]
-ExecStart=%h/.local/bin/win10.sh
-

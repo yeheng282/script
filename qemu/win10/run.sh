@@ -1,15 +1,27 @@
 #!/bin/bash
-# remote to windows: spicy --uri=spice+unix:///tmp/win_spice.socket
+# remote to windows
+# spicy --uri=spice+unix:///tmp/win_spice.socket
+#
+# 桥接模式（echo 'allow br0' >> /etc/qemu/bridge.conf）
+# -netdev bridge,id=eth0,br=br0 \
+# -device virtio-net,netdev=eth0 \
+#
+# 用户模式
+# -device virtio-net-pci,netdev=nic0 \
+# -netdev user,id=nic0,smb=/home/yeh-a/ShareDir \
+
+cd "$(dirname "$0")"
 exec qemu-system-x86_64 \
   -name "Windows10" \
   -enable-kvm \
   -cpu host,hv_relaxed,hv_spinlocks=0x1fff,hv_vapic,hv_time,hv_vpindex \
   -smp 8 \
   -m 8G,slots=2,maxmem=16G \
-  -netdev user,smb=/mnt/data/qemu/share,id=nic0 \
+  -drive file=windows_snapshot1.qcow2,index=0,media=disk,if=virtio \
+  -drive file=windows10_x64.iso,index=2,media=cdrom \
+  -drive file=virtio-win.iso,index=3,media=cdrom \
+  -netdev user,id=nic0,smb=/home/yeh-a/ShareDir \
   -device virtio-net-pci,netdev=nic0 \
-  -drive file=/mnt/data/qemu/win10/win10-vm1.qcow2,index=0,media=disk,if=virtio \
-  -drive file=/mnt/data/qemu/win10/virtio.iso,index=2,media=cdrom \
   -usb -device usb-tablet \
   -vga qxl \
   -device virtio-serial-pci \
