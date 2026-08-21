@@ -37,10 +37,20 @@ QEMU_OPTS+=(
 # -drive file=windows10_x64.iso,index=2,media=cdrom
 # -drive file=virtio-win.iso,index=3,media=cdrom
 QEMU_OPTS+=(
-  # 系统盘：raw格式，VirtIO接口
-  -drive file=system.raw,format=raw,if=virtio,cache=none,aio=io_uring
-  # 数据盘：qcow2格式（支持快照）
-  -drive file=data.qcow2,format=qcow2,if=virtio,cache=none,aio=io_uring
+  # # 系统盘：raw格式，VirtIO接口
+  # -drive file=system.raw,format=raw,if=virtio,cache=none,aio=io_uring
+  # # 数据盘：qcow2格式（支持快照）
+  # -drive file=data.qcow2,format=qcow2,if=virtio,cache=none,aio=io_uring
+
+  # 系统盘（raw格式），使用 iothread1，启用2个队列
+  -object iothread,id=iothread1
+  -drive file=system.raw,format=raw,if=none,id=drive0,cache=writeback,aio=io_uring,discard=unmap
+  -device virtio-blk-pci,drive=drive0,iothread=iothread1,num-queues=4
+
+  # 数据盘（qcow2格式），使用 iothread2，启用2个队列
+  -object iothread,id=iothread2
+  -drive file=data.qcow2,format=qcow2,if=none,id=drive1,cache=writeback,aio=io_uring,discard=unmap
+  -device virtio-blk-pci,drive=drive1,iothread=iothread2,num-queues=2
 )
 
 # ===== 网络设备（桥接模式） =====
