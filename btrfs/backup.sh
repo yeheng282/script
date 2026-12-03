@@ -50,7 +50,7 @@ fi
 
 basePath="$1"
 # 临时挂载
-mount $basePath
+# mount $basePath
 # 创建快照
 for dir in $*
 do
@@ -61,4 +61,4 @@ do
     fi
 done
 # 取消挂载
-umount $basePath
+# umount $basePath
